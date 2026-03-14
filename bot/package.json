@@ -1,0 +1,14 @@
+{
+  "name": "otk-telegram-bot",
+  "version": "1.0.0",
+  "description": "Telegram bot for OTK Quality Control System",
+  "type": "module",
+  "main": "bot.mjs",
+  "scripts": {
+    "start": "node bot.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.0",
+    "node-telegram-bot-api": "^0.66.0"
+  }
+}

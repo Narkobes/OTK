@@ -1,0 +1,142 @@
+/* ===========================================
+   print.css — Стили для печати
+   =========================================== */
+
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 11pt;
+  }
+
+  .app-header,
+  .app-sidebar,
+  .app-header__menu-btn,
+  .btn,
+  .toast-container,
+  .modal-overlay,
+  .no-print {
+    display: none !important;
+  }
+
+  .app-layout {
+    padding-top: 0;
+  }
+
+  .app-content {
+    padding: 0;
+    max-width: 100%;
+  }
+
+  .card {
+    box-shadow: none;
+    border: 1px solid #ccc;
+    page-break-inside: avoid;
+  }
+
+  .card__body--collapsed {
+    display: block !important;
+  }
+
+  .table {
+    font-size: 9pt;
+  }
+
+  .table th {
+    background: #eee !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .table tr--pass {
+    background: #E8F5E9 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .table tr--fail {
+    background: #FFEBEE !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .result-badge {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .badge {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    border: 1px solid currentColor;
+  }
+
+  /* Report-specific */
+  .report-header {
+    text-align: center;
+    margin-bottom: 20pt;
+    border-bottom: 2px solid #000;
+    padding-bottom: 10pt;
+  }
+
+  .report-title {
+    font-size: 16pt;
+    font-weight: 700;
+  }
+
+  .report-subtitle {
+    font-size: 11pt;
+    color: #555;
+  }
+
+  .report-signatures {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40pt;
+    margin-top: 40pt;
+    page-break-inside: avoid;
+  }
+
+  .report-signature {
+    border-top: 1px solid #000;
+    padding-top: 5pt;
+    font-size: 9pt;
+  }
+
+  a { color: #000; text-decoration: none; }
+
+  .page-break { page-break-before: always; }
+
+  /* Report photos */
+  .report-photos {
+    display: flex;
+    gap: 8pt;
+    flex-wrap: wrap;
+    margin: 6pt 0 12pt;
+  }
+  .report-photo img {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* QR in header */
+  #qr-canvas {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Signatures page break */
+  .report-signatures {
+    page-break-before: auto;
+  }
+
+  /* Photo grid in results */
+  .photo-grid { margin-top: 2pt; }
+  .photo-thumb {
+    width: 40px; height: 30px;
+    object-fit: cover;
+    border: 1px solid #ccc;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

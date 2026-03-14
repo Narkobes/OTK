@@ -1,0 +1,343 @@
+/* ===========================================
+   forms.css — Warm Minimalism Forms
+   =========================================== */
+
+/* ============ Form Groups ============ */
+.form-group {
+  margin-bottom: var(--spacing-md);
+}
+
+.form-group__label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.form-group__label--required::after {
+  content: ' *';
+  color: var(--color-fail);
+}
+
+.form-group__hint {
+  font-size: 0.8rem;
+  color: var(--color-text-disabled);
+  margin-top: 2px;
+}
+
+/* ============ Inputs ============ */
+.form-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-sm);
+  font-family: var(--font-family);
+  font-size: 0.9rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+}
+
+.form-input--error {
+  border-color: var(--color-fail);
+}
+.form-input--error:focus {
+  border-color: var(--color-fail);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.form-input--sm {
+  padding: 4px 8px;
+  font-size: 0.85rem;
+}
+
+textarea.form-input {
+  resize: vertical;
+  min-height: 80px;
+}
+
+select.form-input {
+  cursor: pointer;
+}
+
+/* ============ Inline form ============ */
+.form-row {
+  display: flex;
+  gap: var(--spacing-md);
+  align-items: flex-end;
+}
+
+.form-row .form-group { flex: 1; }
+
+/* ============ Checkbox / Toggle ============ */
+.form-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.form-toggle__input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+/* ============ Boolean toggle (Да/Нет) ============ */
+.bool-toggle {
+  display: inline-flex;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-sm);
+  overflow: hidden;
+}
+
+.bool-toggle__option {
+  padding: 6px 16px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  background: var(--color-surface);
+  border: none;
+  font-family: var(--font-family);
+  color: var(--color-text);
+  transition: all 0.15s;
+}
+
+.bool-toggle__option:first-child {
+  border-right: 1px solid var(--color-border);
+}
+
+.bool-toggle__option--active {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.bool-toggle__option--active-yes {
+  background: var(--color-pass);
+  color: #fff;
+}
+
+.bool-toggle__option--active-no {
+  background: var(--color-fail);
+  color: #fff;
+}
+
+/* ============ Parameter row (template editor) ============ */
+.param-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.param-table th {
+  padding: 6px 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.param-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--color-border-light);
+  vertical-align: middle;
+}
+
+.param-table .form-input {
+  padding: 4px 8px;
+  font-size: 0.85rem;
+}
+
+.param-table__actions {
+  display: flex;
+  gap: 4px;
+}
+
+.param-table__btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 4px;
+  color: var(--color-text-secondary);
+}
+.param-table__btn:hover { color: var(--color-primary); }
+.param-table__btn--danger:hover { color: var(--color-fail); }
+
+/* ============ Inspection form (blind) ============ */
+.inspect-param {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: 12px var(--spacing-md);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.inspect-param:last-child { border-bottom: none; }
+
+.inspect-param__label {
+  flex: 1;
+  font-size: 0.95rem;
+  min-width: 200px;
+}
+
+.inspect-param__unit {
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+  min-width: 50px;
+}
+
+.inspect-param__input {
+  width: 200px;
+}
+
+.inspect-param__required {
+  color: var(--color-fail);
+  font-weight: 700;
+  width: 12px;
+}
+
+/* ============ Section adder ============ */
+.section-add {
+  display: flex;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  justify-content: center;
+}
+
+.section-add__btn {
+  padding: 8px 16px;
+  border: 1px dashed var(--color-primary);
+  border-radius: var(--border-radius-sm);
+  background: transparent;
+  color: var(--color-primary);
+  cursor: pointer;
+  font-family: var(--font-family);
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+
+.section-add__btn:hover {
+  border-style: solid;
+  background: var(--color-primary-bg);
+}
+
+/* ============ Product info block ============ */
+.product-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--border-radius);
+  margin-bottom: var(--spacing-lg);
+}
+
+.product-info__item {
+  font-size: 0.9rem;
+}
+
+.product-info__label {
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+}
+
+.product-info__value {
+  font-weight: 600;
+}
+
+/* ============ Reinspection: locked params ============ */
+.inspect-param--locked {
+  opacity: 0.7;
+  background: var(--color-bg);
+}
+.inspect-param--locked .inspect-param__input {
+  pointer-events: none;
+}
+.inspect-param__locked-value {
+  padding: 6px 10px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-sm);
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.inspect-param__unlock {
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-sm);
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  transition: color 0.2s, border-color 0.2s;
+  flex-shrink: 0;
+}
+.inspect-param__unlock:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+/* ============ Reinspection banner ============ */
+.reinspect-banner {
+  padding: 12px 16px;
+  border-left: 4px solid var(--color-info);
+  background: var(--color-info-bg);
+  border-radius: var(--border-radius-sm);
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* Inspector checklist (multi-select) */
+.inspector-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 160px;
+  overflow-y: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  padding: 8px;
+}
+.inspector-check-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  font-size: 0.9em;
+  user-select: none;
+}
+.inspector-check-item:hover {
+  background: var(--color-bg-secondary);
+}
+.inspector-check-item input[type="checkbox"] {
+  margin: 0;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .inspect-param { flex-wrap: wrap; }
+  .inspect-param__input { width: 100%; }
+  .form-row { flex-direction: column; }
+  .param-table { font-size: 0.8rem; }
+}

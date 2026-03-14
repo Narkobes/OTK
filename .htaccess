@@ -1,0 +1,77 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Block direct access to data/ directory FIRST
+    RewriteRule ^data/ - [F,L]
+
+    # Block direct access to _db.php
+    RewriteRule _db\.php$ - [F,L]
+
+    # API .php files — serve directly (they exist as real files)
+    RewriteRule ^api/.*\.php$ - [L]
+
+    # Clean API paths (without .php) → router.php
+    RewriteCond %{REQUEST_METHOD} OPTIONS
+    RewriteRule ^api/ router.php [QSA,L]
+    RewriteRule ^api/ router.php [QSA,L]
+
+    # Existing files/dirs — serve directly
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # SPA fallback — everything else → index.html
+    RewriteRule ^ index.html [L]
+</IfModule>
+
+# Protect _db.php from direct access (backup via Files directive)
+<Files "_db.php">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order deny,allow
+        Deny from all
+    </IfModule>
+</Files>
+
+# Protect data directory (backup via Directory-like approach)
+<FilesMatch "^db\.json$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</FilesMatch>
+
+# Ensure proper MIME types for ES modules
+<IfModule mod_mime.c>
+    AddType application/javascript .js .mjs
+    AddType text/css .css
+    AddType application/json .json
+</IfModule>
+
+# Disable directory listing
+Options -Indexes
+
+# Enable CORS for API
+<IfModule mod_headers.c>
+    <FilesMatch "\.(php)$">
+        Header set Access-Control-Allow-Origin "*"
+        Header set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+        Header set Access-Control-Allow-Headers "Content-Type"
+    </FilesMatch>
+</IfModule>
+
+# PHP settings (if allowed by host)
+<IfModule mod_php.c>
+    php_value upload_max_filesize 10M
+    php_value post_max_size 10M
+</IfModule>
+<IfModule mod_php7.c>
+    php_value upload_max_filesize 10M
+    php_value post_max_size 10M
+</IfModule>
+<IfModule mod_php8.c>
+    php_value upload_max_filesize 10M
+    php_value post_max_size 10M
+</IfModule>
